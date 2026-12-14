@@ -3,9 +3,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Return & Exchange Policy | Ecommerce Store",
+  title: "Return & Exchange Policy | Trendoraa.pk",
   description:
-    "Read Ecommerce Store return, exchange, refund, shipping, and inspection policy before placing your order.",
+    "Read Trendoraa.pk return, exchange, refund, shipping, and inspection policy before placing your order.",
 };
 
 import PolicyPageClient from "./policy-client";

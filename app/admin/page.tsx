@@ -144,7 +144,10 @@ export default async function AdminDashboardPage() {
   const session = await auth();
   const user = session?.user as any | undefined;
 
-  if (!user || user.role !== "ADMIN") {
+  if (!user) {
+    redirect("/login?callbackUrl=%2Fadmin");
+  }
+  if (user.role !== "ADMIN") {
     redirect("/");
   }
 

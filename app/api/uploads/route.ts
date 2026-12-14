@@ -5,7 +5,30 @@ import { storageClient } from "@/lib/supabase-server";
 
 export async function POST(request: Request) {
   // Same-origin browser submissions only. Production stores should also add abuse protection.
-  if (request.headers.get("origin") !== new URL(request.url).origin) {
+  const origin = request.headers.get("origin");
+  const requestUrl = new URL(request.url);
+  const forwardedHost = request.headers.get("x-forwarded-host")?.split(",")[0].trim();
+  const host = forwardedHost || request.headers.get("host");
+  const forwardedProto = request.headers.get("x-forwarded-proto")?.split(",")[0].trim();
+  const protocol = forwardedProto || requestUrl.protocol.slice(0, -1);
+  const allowedOrigins = new Set([requestUrl.origin]);
+
+  if (host) {
+    try {
+      allowedOrigins.add(new URL(`${protocol}://${host}`).origin);
+    } catch {
+      return NextResponse.json({ message: "Invalid origin" }, { status: 403 });
+    }
+  }
+
+  let normalizedOrigin = "";
+  try {
+    normalizedOrigin = origin ? new URL(origin).origin : "";
+  } catch {
+    // Reject malformed Origin headers below.
+  }
+
+  if (!normalizedOrigin || !allowedOrigins.has(normalizedOrigin)) {
     return NextResponse.json({ message: "Invalid origin" }, { status: 403 });
   }
   if (Number(request.headers.get("content-length")) > 4 * 1024 * 1024) {

@@ -367,7 +367,7 @@ export function ProductsGrid({
 
                     {product.stock <= 0 && <span className="absolute inset-x-0 bottom-0 bg-red-700 px-3 py-2 text-center text-xs font-bold tracking-wide text-white">OUT OF STOCK</span>}
                     {product.isFeatured && (
-                      <span className="absolute left-2 top-2 rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-semibold text-white">
+                      <span className="absolute left-2 top-2 rounded-full bg-cyan-700 px-2 py-0.5 text-[10px] font-semibold text-white">
                         FEATURED
                       </span>
                     )}

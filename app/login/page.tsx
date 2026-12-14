@@ -96,14 +96,14 @@ function LoginPageInner() {
                 <div className="relative h-11 w-11 overflow-hidden rounded-2xl border border-white/10 bg-white/5">
                   <Image
                     src="/store-logo.svg"
-                    alt="Ecommerce Store"
+                    alt="Trendoraa.pk"
                     fill
                     className="object-contain p-2"
                     priority
                   />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-white">Ecommerce Store</p>
+                  <p className="text-sm font-semibold text-white">Trendoraa.pk</p>
                   <p className="text-xs text-slate-300">Bags & lifestyle store</p>
                 </div>
               </div>
@@ -182,14 +182,14 @@ function LoginPageInner() {
                   <div className="relative h-11 w-11 overflow-hidden rounded-2xl border border-slate-200 bg-white">
                     <Image
                       src="/store-logo.svg"
-                      alt="Ecommerce Store"
+                      alt="Trendoraa.pk"
                       fill
                       className="object-contain p-2"
                       priority
                     />
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-slate-900">Ecommerce Store</p>
+                    <p className="text-sm font-semibold text-slate-900">Trendoraa.pk</p>
                     <p className="text-xs text-slate-500">Log in</p>
                   </div>
                 </div>
@@ -276,7 +276,7 @@ function LoginPageInner() {
               </form>
 
               <p className="mt-4 text-[11px] sm:text-xs text-center text-slate-500">
-                Logging in means you agree to receive order updates from Ecommerce Store
+                Logging in means you agree to receive order updates from Trendoraa.pk
                 (no spam, only order info).
               </p>
 

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" fill="none">
+  <defs>
+    <radialGradient id="halo" cx="0" cy="0" r="1" gradientTransform="matrix(330 0 0 280 492 354)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22D3EE" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="phone" x1="160" x2="330" y1="180" y2="540" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#18394A"/>
+      <stop offset="1" stop-color="#0D1B2C"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="155" x2="345" y1="205" y2="505" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#173A50"/>
+      <stop offset="1" stop-color="#111B32"/>
+    </linearGradient>
+    <linearGradient id="case" x1="372" x2="596" y1="402" y2="556" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FEFF"/>
+      <stop offset=".55" stop-color="#DDF7F8"/>
+      <stop offset="1" stop-color="#A5DCE1"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="620" x2="906" y1="235" y2="480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#14B8A6"/>
+    </linearGradient>
+    <filter id="shadow" x="62" y="104" width="844" height="552" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" result="hardAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"/>
+      <feOffset dy="18"/>
+      <feGaussianBlur stdDeviation="16"/>
+      <feComposite in2="hardAlpha" operator="out"/>
+      <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.42 0"/>
+      <feBlend in2="BackgroundImageFix" result="effect1_dropShadow"/>
+      <feBlend in="SourceGraphic" in2="effect1_dropShadow" result="shape"/>
+    </filter>
+  </defs>
+  <ellipse cx="492" cy="354" fill="url(#halo)" rx="388" ry="310"/>
+  <circle cx="173" cy="168" r="4" fill="#67E8F9" opacity=".8"/>
+  <circle cx="810" cy="152" r="3" fill="#5EEAD4" opacity=".75"/>
+  <circle cx="846" cy="540" r="4" fill="#67E8F9" opacity=".7"/>
+  <circle cx="244" cy="592" r="3" fill="#5EEAD4" opacity=".65"/>
+  <g filter="url(#shadow)">
+    <!-- Phone, set behind the earbuds -->
+    <g transform="rotate(-9 245 362)">
+      <rect x="132" y="153" width="226" height="418" rx="38" fill="url(#phone)" stroke="#59D9D3" stroke-opacity=".75" stroke-width="3"/>
+      <rect x="146" y="168" width="198" height="388" rx="27" fill="url(#screen)"/>
+      <rect x="213" y="178" width="64" height="8" rx="4" fill="#07111F"/>
+      <circle cx="246" cy="288" r="54" fill="#1D5264" opacity=".72"/>
+      <path d="M218 298c0-16 13-29 29-29s29 13 29 29v28h-58v-28Z" fill="#69E4DE" opacity=".9"/>
+      <circle cx="247" cy="250" r="17" fill="#B5F4EF"/>
+      <rect x="178" y="371" width="137" height="11" rx="5.5" fill="#C4F7F2" opacity=".72"/>
+      <rect x="178" y="394" width="105" height="8" rx="4" fill="#75B9C4" opacity=".65"/>
+      <rect x="177" y="445" width="52" height="52" rx="16" fill="#22D3EE" opacity=".86"/>
+      <rect x="240" y="445" width="52" height="52" rx="16" fill="#1C6070"/>
+      <path d="M195 467h16m-8-8v16m48-8h20" stroke="#E8FFFF" stroke-linecap="round" stroke-width="4"/>
+    </g>
+
+    <!-- Headphones on the right, behind the center product -->
+    <path d="M622 357v-67c0-79 64-143 143-143s143 64 143 143v67" stroke="url(#metal)" stroke-linecap="round" stroke-width="30"/>
+    <path d="M627 318h33c18 0 32 15 32 33v112c0 18-14 33-32 33h-33c-18 0-33-15-33-33V351c0-18 15-33 33-33Z" fill="#123446" stroke="#63E5DE" stroke-width="5"/>
+    <path d="M846 318h33c18 0 33 15 33 33v112c0 18-15 33-33 33h-33c-18 0-32-15-32-33V351c0-18 14-33 32-33Z" fill="#123446" stroke="#63E5DE" stroke-width="5"/>
+    <path d="M637 352v110m219-110v110" stroke="#8CF2EB" stroke-linecap="round" stroke-opacity=".55" stroke-width="8"/>
+
+    <!-- Earbuds floating above the charging case -->
+    <g fill="#ECFFFF" stroke="#62DCD6" stroke-width="4">
+      <path d="M426 296c0-24 19-43 43-43s43 19 43 43c0 16-9 29-22 37v39c0 11-9 20-20 20s-20-9-20-20v-39c-15-7-24-21-24-37Z"/>
+      <path d="M524 299c0-24 19-43 43-43s43 19 43 43c0 16-9 29-22 37v36c0 11-9 20-20 20s-20-9-20-20v-36c-15-7-24-21-24-37Z"/>
+    </g>
+    <path d="M460 294c0-6 5-11 11-11s11 5 11 11" stroke="#0F766E" stroke-linecap="round" stroke-width="4"/>
+    <path d="M558 297c0-6 5-11 11-11s11 5 11 11" stroke="#0F766E" stroke-linecap="round" stroke-width="4"/>
+
+    <!-- Main charging case, foreground and centered -->
+    <rect x="354" y="403" width="294" height="178" rx="58" fill="url(#case)" stroke="#ECFFFF" stroke-width="3"/>
+    <path d="M358 452c0-30 24-54 54-54h178c30 0 54 24 54 54" stroke="#5FCFCB" stroke-width="5"/>
+    <path d="M365 456h272" stroke="#6CCBC9" stroke-opacity=".62" stroke-width="4"/>
+    <rect x="476" y="534" width="51" height="8" rx="4" fill="#0F9E9A" opacity=".72"/>
+    <circle cx="502" cy="518" r="4" fill="#22D3EE"/>
+  </g>
+  <path d="M92 601c138 45 607 58 778-8" stroke="#22D3EE" stroke-opacity=".24" stroke-width="2"/>
+</svg>

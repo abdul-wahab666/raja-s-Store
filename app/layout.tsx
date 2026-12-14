@@ -9,45 +9,42 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: {
-    default: "Ecommerce Store",
-    template: "%s • Ecommerce Store",
+    default: "Trendoraa.pk | Mobile & PC Accessories",
+    template: "%s • Trendoraa.pk",
   },
-  description: "Ecommerce Store — premium essentials, simple shopping.",
-  applicationName: "Ecommerce Store",
+  description: "Shop mobile and PC accessories at Trendoraa.pk.",
+  applicationName: "Trendoraa.pk",
   keywords: [
-    "Ecommerce Store",
-    "Ecommerce Store",
-    "Bags",
-    "Backpacks",
-    "Wallets",
-    "Ecommerce",
+    "Trendoraa.pk",
+    "Mobile accessories",
+    "PC accessories",
     "Pakistan",
-    "Online Store",
+    "Online store",
   ],
   metadataBase: siteUrl(process.env.NEXT_PUBLIC_SITE_URL), // change to your real domain later
   icons: {
     icon: "/favicon.ico",
     shortcut: "/favicon.ico",
-    apple: "/apple-touch-icon.png", // optional (add in /public if you want)
+    apple: "/trendora-mark.png",
   },
   openGraph: {
-    title: "Ecommerce Store",
-    description: "Ecommerce Store — premium essentials, simple shopping.",
+    title: "Trendoraa.pk | Mobile & PC Accessories",
+    description: "Shop mobile and PC accessories at Trendoraa.pk.",
     type: "website",
-    siteName: "Ecommerce Store",
+    siteName: "Trendoraa.pk",
     images: [
       {
         url: "/og.png", // optional (add in /public if you want)
         width: 1200,
         height: 630,
-        alt: "Ecommerce Store",
+        alt: "Trendoraa.pk logo",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ecommerce Store",
-    description: "Ecommerce Store — premium essentials, simple shopping.",
+    title: "Trendoraa.pk | Mobile & PC Accessories",
+    description: "Shop mobile and PC accessories at Trendoraa.pk.",
     images: ["/og.png"], // optional
   },
 };
@@ -62,7 +59,7 @@ export default function RootLayout({
   }
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="flex min-h-dvh flex-col bg-gradient-to-b from-slate-50 via-white to-slate-100 text-slate-900 antialiased">
+      <body className="flex min-h-dvh flex-col bg-gradient-to-b from-slate-50 via-[#f8fbfd] to-[#eaf5f8] text-slate-900 antialiased">
         <AuthProvider>
           {/* Sticky Navbar lives outside the main container */}
           <Navbar />
