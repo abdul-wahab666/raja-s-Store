@@ -9,8 +9,8 @@ import { signIn } from "next-auth/react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { AuthShowcase } from "@/app/components/auth-showcase";
 import { HiOutlineMail, HiOutlineLockClosed } from "react-icons/hi";
-import { HiOutlineShoppingBag, HiSparkles } from "react-icons/hi2";
 
 export const dynamic = "force-dynamic";
 
@@ -63,7 +63,7 @@ function LoginPageInner() {
           transition={{ duration: 0.9, ease: EASE_OUT }}
         />
         <motion.div
-          className="absolute -right-32 -bottom-32 h-[30rem] w-[30rem] rounded-full bg-emerald-500/20 blur-3xl"
+          className="absolute -right-32 -bottom-32 h-[30rem] w-[30rem] rounded-full bg-cyan-500/20 blur-3xl"
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, ease: EASE_OUT, delay: 0.05 }}
@@ -82,84 +82,9 @@ function LoginPageInner() {
       </div>
 
       <div className="store-auth-content relative flex min-h-[calc(100dvh-12rem)] items-center justify-center px-4 py-8 sm:px-8 sm:py-12">
-        <div className="w-full max-w-5xl grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] items-center">
-          {/* Left side (premium hero) */}
-          <motion.div
-            initial={{ opacity: 0, x: -18 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.45, ease: EASE_OUT }}
-            className="hidden lg:block rounded-3xl border border-white/10 bg-white/5 p-7 shadow-2xl shadow-black/40 backdrop-blur"
-          >
-            {/* Logo + badge */}
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="relative h-11 w-11 overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-                  <Image
-                    src="/store-logo.svg"
-                    alt="Trendoraa.pk"
-                    fill
-                    className="object-contain p-2"
-                    priority
-                  />
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-white">Trendoraa.pk</p>
-                  <p className="text-xs text-slate-300">Bags & lifestyle store</p>
-                </div>
-              </div>
+        <div className="grid w-full max-w-5xl items-center gap-5 sm:gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-8">
+          <AuthShowcase mode="login" />
 
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-200">
-                <HiOutlineShoppingBag className="h-4 w-4" />
-                <span>Welcome back</span>
-              </div>
-            </div>
-
-            <div className="mt-6">
-              <h1 className="text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
-                Log in to{" "}
-                <span className="bg-gradient-to-r from-emerald-200 to-emerald-400 bg-clip-text text-transparent">
-                  continue shopping
-                </span>
-              </h1>
-
-              <p className="mt-3 text-sm text-slate-300 max-w-md">
-                Track orders, manage delivery details, and reorder your favorite
-                bags in seconds.
-              </p>
-
-              <div className="mt-6 space-y-3 text-sm text-slate-300">
-                {[
-                  "Fast checkout with saved address & details.",
-                  "Order history + delivery status updates.",
-                  "Friendly support (WhatsApp) for quick help.",
-                ].map((t) => (
-                  <div key={t} className="flex items-start gap-2">
-                    <span className="mt-2 h-1.5 w-1.5 rounded-full bg-emerald-300" />
-                    <span>{t}</span>
-                  </div>
-                ))}
-              </div>
-
-              {/* shimmer strip */}
-              <motion.div
-                aria-hidden
-                className="relative mt-8 overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-4"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, ease: EASE_OUT, delay: 0.12 }}
-              >
-                <div className="flex items-center gap-2 text-xs text-slate-300">
-                  <HiSparkles className="h-4 w-4 text-emerald-200" />
-                  <span>Premium quality · Simple returns · Trusted delivery</span>
-                </div>
-                <motion.div
-                  className="pointer-events-none absolute -left-24 top-0 h-full w-40 rotate-12 bg-white/10 blur-xl"
-                  animate={{ x: [0, 520] }}
-                  transition={{ duration: 3.8, repeat: Infinity, ease: "linear" }}
-                />
-              </motion.div>
-            </div>
-          </motion.div>
 
           {/* Right side (login card) */}
           <motion.div
@@ -171,25 +96,25 @@ function LoginPageInner() {
             <motion.div
               whileHover={{ y: -3 }}
               transition={{ duration: 0.25, ease: EASE_IN_OUT }}
-              className="relative w-full rounded-3xl border border-white/10 bg-white/90 text-slate-900 shadow-2xl shadow-black/35 backdrop-blur p-4 sm:p-7"
+              className="relative w-full rounded-3xl border border-white/10 bg-white text-slate-900 shadow-2xl shadow-black/35 backdrop-blur p-4 sm:p-7"
             >
               {/* top glow */}
-              <div className="pointer-events-none absolute inset-x-0 -top-10 mx-auto h-24 w-72 rounded-full bg-emerald-400/20 blur-3xl" />
+              <div className="pointer-events-none absolute inset-x-0 -top-10 mx-auto h-24 w-72 rounded-full bg-cyan-400/20 blur-3xl" />
 
               {/* mobile logo */}
               <div className="mb-5 flex items-center justify-center lg:hidden">
                 <div className="flex items-center gap-3">
                   <div className="relative h-11 w-11 overflow-hidden rounded-2xl border border-slate-200 bg-white">
                     <Image
-                      src="/store-logo.svg"
-                      alt="Trendoraa.pk"
+                      src="/pktrendoraa-mark.png"
+                      alt="PkTrendoraa"
                       fill
                       className="object-contain p-2"
                       priority
                     />
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-slate-900">Trendoraa.pk</p>
+                    <p className="text-sm font-semibold text-slate-900">PkTrendoraa</p>
                     <p className="text-xs text-slate-500">Log in</p>
                   </div>
                 </div>
@@ -200,7 +125,7 @@ function LoginPageInner() {
                   Log in to your account
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-500">
-                  Enter your email and password to continue.
+                  Sign in to track your orders and continue shopping.
                 </p>
               </div>
 
@@ -223,7 +148,7 @@ function LoginPageInner() {
                   <motion.div
                     whileFocus={{ scale: 1.01 }}
                     transition={{ duration: 0.2, ease: EASE_IN_OUT }}
-                    className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-200"
+                    className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 focus-within:border-cyan-500 focus-within:ring-2 focus-within:ring-cyan-100"
                   >
                     <HiOutlineMail className="h-4 w-4 text-slate-400" />
                     <input
@@ -245,7 +170,7 @@ function LoginPageInner() {
                   <motion.div
                     whileFocus={{ scale: 1.01 }}
                     transition={{ duration: 0.2, ease: EASE_IN_OUT }}
-                    className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-200"
+                    className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 focus-within:border-cyan-500 focus-within:ring-2 focus-within:ring-cyan-100"
                   >
                     <HiOutlineLockClosed className="h-4 w-4 text-slate-400" />
                     <input
@@ -269,14 +194,14 @@ function LoginPageInner() {
                   whileHover={{ y: -1 }}
                   whileTap={{ scale: 0.98 }}
                   transition={{ duration: 0.2, ease: EASE_IN_OUT }}
-                  className="mt-3 w-full rounded-full bg-gradient-to-r from-slate-900 to-slate-700 px-4 py-2.5 text-sm font-semibold text-white shadow-md hover:from-slate-800 hover:to-slate-600 active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="mt-3 w-full rounded-full bg-gradient-to-r from-cyan-700 to-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md hover:from-cyan-800 hover:to-teal-700 active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {loading ? "Logging in..." : "Log in"}
                 </motion.button>
               </form>
 
               <p className="mt-4 text-[11px] sm:text-xs text-center text-slate-500">
-                Logging in means you agree to receive order updates from Trendoraa.pk
+                By signing in, you can keep up with your PkTrendoraa orders
                 (no spam, only order info).
               </p>
 
@@ -284,7 +209,7 @@ function LoginPageInner() {
                 Don&apos;t have an account?{" "}
                 <Link
                   href="/register"
-                  className="font-semibold text-emerald-700 hover:text-emerald-600 hover:underline"
+                  className="font-semibold text-cyan-700 hover:text-teal-700 hover:underline"
                 >
                   Create one
                 </Link>

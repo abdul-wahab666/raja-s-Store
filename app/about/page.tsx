@@ -218,8 +218,8 @@ export default function AboutPage() {
                   >
                     <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-gradient-to-br from-white to-slate-50">
                       <Image
-                        src="/trendora-mark.png"
-                        alt="Trendoraa.pk earbuds-inspired logo"
+                        src="/about-pktrendoraa.png"
+                        alt="PkTrendoraa official logo"
                         fill
                         priority
                         sizes="(max-width: 1024px) 70vw, 30vw"

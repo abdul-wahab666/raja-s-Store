@@ -8,13 +8,13 @@ import { signIn } from "next-auth/react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { AuthShowcase } from "@/app/components/auth-showcase";
 import {
   HiOutlineUser,
   HiOutlineMail,
   HiOutlinePhone,
   HiOutlineLockClosed,
 } from "react-icons/hi";
-import { HiOutlineShoppingBag, HiSparkles } from "react-icons/hi2";
 
 export const dynamic = "force-dynamic";
 
@@ -22,11 +22,11 @@ export const dynamic = "force-dynamic";
 const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const EASE_IN_OUT: [number, number, number, number] = [0.65, 0, 0.35, 1];
 
-// ✅ Trendoraa.pk brand config (edit if needed)
+// ✅ PkTrendoraa brand config (edit if needed)
 const BRAND = {
-  name: "Trendoraa.pk",
-  tagline: "Bags & lifestyle store",
-  logoSrc: "/store-logo.svg", // ✅ place in /public
+  name: "PkTrendoraa",
+  tagline: "Mobile & PC Accessories",
+  logoSrc: "/pktrendoraa-mark.png", // ✅ place in /public
 };
 
 export default function RegisterPage() {
@@ -100,7 +100,7 @@ export default function RegisterPage() {
           transition={{ duration: 0.9, ease: EASE_OUT }}
         />
         <motion.div
-          className="absolute -right-32 -bottom-32 h-[30rem] w-[30rem] rounded-full bg-emerald-500/20 blur-3xl"
+          className="absolute -right-32 -bottom-32 h-[30rem] w-[30rem] rounded-full bg-cyan-500/20 blur-3xl"
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, ease: EASE_OUT, delay: 0.05 }}
@@ -119,83 +119,9 @@ export default function RegisterPage() {
       </div>
 
       <div className="store-auth-content relative flex min-h-[calc(100dvh-12rem)] items-center justify-center px-4 py-8 sm:px-8 sm:py-12">
-        <div className="w-full max-w-5xl grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] items-center">
-          {/* Left side – Trendoraa.pk brand block */}
-          <motion.div
-            initial={{ opacity: 0, x: -18 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.45, ease: EASE_OUT }}
-            className="hidden lg:block rounded-3xl border border-white/10 bg-white/5 p-7 shadow-2xl shadow-black/40 backdrop-blur"
-          >
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="relative h-11 w-11 overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-                  <Image
-                    src={BRAND.logoSrc}
-                    alt={BRAND.name}
-                    fill
-                    className="object-contain p-2"
-                    priority
-                  />
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-white">{BRAND.name}</p>
-                  <p className="text-xs text-slate-300">{BRAND.tagline}</p>
-                </div>
-              </div>
+        <div className="grid w-full max-w-5xl items-center gap-5 sm:gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-8">
+          <AuthShowcase mode="register" />
 
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-200">
-                <HiOutlineShoppingBag className="h-4 w-4" />
-                <span>Create account</span>
-              </div>
-            </div>
-
-            <div className="mt-6">
-              <h1 className="text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
-                Join{" "}
-                <span className="bg-gradient-to-r from-emerald-200 to-emerald-400 bg-clip-text text-transparent">
-                  {BRAND.name}
-                </span>
-              </h1>
-
-              <p className="mt-3 text-sm text-slate-300 max-w-md">
-                A clean shopping experience — easy checkout, quick support, and
-                premium bag collections.
-              </p>
-
-              <div className="mt-6 space-y-3 text-sm text-slate-300">
-                {[
-                  "Free delivery offers on selected items.",
-                  "Track your orders from your dashboard.",
-                  "Fast support via WhatsApp for any issue.",
-                ].map((t) => (
-                  <div key={t} className="flex items-start gap-2">
-                    <span className="mt-2 h-1.5 w-1.5 rounded-full bg-emerald-300" />
-                    <span>{t}</span>
-                  </div>
-                ))}
-              </div>
-
-              {/* shimmer strip */}
-              <motion.div
-                aria-hidden
-                className="relative mt-8 overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-4"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, ease: EASE_OUT, delay: 0.12 }}
-              >
-                <div className="flex items-center gap-2 text-xs text-slate-300">
-                  <HiSparkles className="h-4 w-4 text-emerald-200" />
-                  <span>Premium quality · Simple returns · Trusted delivery</span>
-                </div>
-                <motion.div
-                  className="pointer-events-none absolute -left-24 top-0 h-full w-40 rotate-12 bg-white/10 blur-xl"
-                  animate={{ x: [0, 520] }}
-                  transition={{ duration: 3.8, repeat: Infinity, ease: "linear" }}
-                />
-              </motion.div>
-            </div>
-          </motion.div>
 
           {/* Right side – register form card */}
           <motion.div
@@ -207,9 +133,9 @@ export default function RegisterPage() {
             <motion.div
               whileHover={{ y: -3 }}
               transition={{ duration: 0.25, ease: EASE_IN_OUT }}
-              className="relative w-full rounded-3xl border border-white/10 bg-white/90 text-slate-900 shadow-2xl shadow-black/35 backdrop-blur p-4 sm:p-7"
+              className="relative w-full rounded-3xl border border-white/10 bg-white text-slate-900 shadow-2xl shadow-black/35 backdrop-blur p-4 sm:p-7"
             >
-              <div className="pointer-events-none absolute inset-x-0 -top-10 mx-auto h-24 w-72 rounded-full bg-emerald-400/20 blur-3xl" />
+              <div className="pointer-events-none absolute inset-x-0 -top-10 mx-auto h-24 w-72 rounded-full bg-cyan-400/20 blur-3xl" />
 
               {/* Mobile logo header */}
               <div className="mb-5 flex items-center justify-center lg:hidden">
@@ -256,8 +182,8 @@ export default function RegisterPage() {
                   <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                     Full name
                   </label>
-                  <div className="group flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 transition focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-200">
-                    <HiOutlineUser className="h-4 w-4 text-slate-400 transition group-focus-within:text-emerald-600" />
+                  <div className="group flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 transition focus-within:border-cyan-500 focus-within:ring-2 focus-within:ring-cyan-100">
+                    <HiOutlineUser className="h-4 w-4 text-slate-400 transition group-focus-within:text-cyan-600" />
                     <input
                       name="name"
                       type="text"
@@ -274,8 +200,8 @@ export default function RegisterPage() {
                   <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                     Email
                   </label>
-                  <div className="group flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 transition focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-200">
-                    <HiOutlineMail className="h-4 w-4 text-slate-400 transition group-focus-within:text-emerald-600" />
+                  <div className="group flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 transition focus-within:border-cyan-500 focus-within:ring-2 focus-within:ring-cyan-100">
+                    <HiOutlineMail className="h-4 w-4 text-slate-400 transition group-focus-within:text-cyan-600" />
                     <input
                       name="email"
                       type="email"
@@ -290,10 +216,10 @@ export default function RegisterPage() {
 
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                    Phone (WhatsApp preferred)
+                    Phone number
                   </label>
-                  <div className="group flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 transition focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-200">
-                    <HiOutlinePhone className="h-4 w-4 text-slate-400 transition group-focus-within:text-emerald-600" />
+                  <div className="group flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 transition focus-within:border-cyan-500 focus-within:ring-2 focus-within:ring-cyan-100">
+                    <HiOutlinePhone className="h-4 w-4 text-slate-400 transition group-focus-within:text-cyan-600" />
                     <input
                       name="phone"
                       type="tel"
@@ -309,8 +235,8 @@ export default function RegisterPage() {
                   <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                     Password
                   </label>
-                  <div className="group flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 transition focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-200">
-                    <HiOutlineLockClosed className="h-4 w-4 text-slate-400 transition group-focus-within:text-emerald-600" />
+                  <div className="group flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 transition focus-within:border-cyan-500 focus-within:ring-2 focus-within:ring-cyan-100">
+                    <HiOutlineLockClosed className="h-4 w-4 text-slate-400 transition group-focus-within:text-cyan-600" />
                     <input
                       name="password"
                       type="password"
@@ -333,7 +259,7 @@ export default function RegisterPage() {
                   whileHover={{ y: -1 }}
                   whileTap={{ scale: 0.98 }}
                   transition={{ duration: 0.2, ease: EASE_IN_OUT }}
-                  className="relative mt-3 w-full overflow-hidden rounded-full bg-gradient-to-r from-slate-900 to-slate-700 px-4 py-2.5 text-sm font-semibold text-white shadow-md hover:from-slate-800 hover:to-slate-600 disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="relative mt-3 w-full overflow-hidden rounded-full bg-gradient-to-r from-cyan-700 to-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md hover:from-cyan-800 hover:to-teal-700 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {/* subtle shimmer on button */}
                   <motion.span
@@ -356,7 +282,7 @@ export default function RegisterPage() {
                 Already have an account?{" "}
                 <Link
                   href="/login"
-                  className="font-semibold text-emerald-700 hover:text-emerald-600 hover:underline"
+                  className="font-semibold text-cyan-700 hover:text-teal-700 hover:underline"
                 >
                   Log in
                 </Link>
