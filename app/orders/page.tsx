@@ -5,7 +5,7 @@
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
-import { HiOutlineShoppingBag } from "react-icons/hi2";
+import { HiOutlineCpuChip, HiOutlineDevicePhoneMobile } from "react-icons/hi2";
 import { OrdersClient } from "./OrdersClient";
 import { GuestOrdersClient } from "./GuestOrdersClient";
 
@@ -48,7 +48,7 @@ export default async function OrdersPage() {
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-900/5 text-slate-900 shadow-sm">
-                  <HiOutlineShoppingBag className="h-5 w-5" />
+                <HiOutlineCpuChip className="h-5 w-5" />
                 </span>
                 <div>
                   <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900">
@@ -64,7 +64,7 @@ export default async function OrdersPage() {
                 href="/products"
                 className="text-xs sm:text-sm font-semibold text-emerald-800 hover:underline"
               >
-                Browse more bags
+                Explore electronics
               </Link>
             </div>
 
@@ -125,14 +125,14 @@ export default async function OrdersPage() {
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-900/5 text-slate-900 shadow-sm">
-                <HiOutlineShoppingBag className="h-5 w-5" />
+                  <HiOutlineCpuChip className="h-5 w-5" />
               </span>
               <div>
                 <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900">
                   My orders
                 </h1>
                 <p className="text-xs sm:text-sm text-slate-600">
-                  Track your bag orders and leave a review after delivery.
+                  Track your tech orders and leave a review after delivery.
                 </p>
               </div>
             </div>
@@ -141,14 +141,14 @@ export default async function OrdersPage() {
               href="/products"
               className="text-xs sm:text-sm font-semibold text-emerald-800 hover:underline"
             >
-              Browse more bags
+              Explore electronics
             </Link>
           </div>
 
           {ordersPlain.length === 0 ? (
             <div className="mt-4 flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-slate-200 bg-white/70 px-6 py-10 text-center shadow-sm backdrop-blur">
               <div className="flex h-14 w-14 items-center justify-center rounded-full bg-slate-900/5 text-slate-900">
-                <HiOutlineShoppingBag className="h-7 w-7" />
+                <HiOutlineCpuChip className="h-7 w-7" />
               </div>
               <div className="space-y-1">
                 <p className="text-sm sm:text-base font-semibold text-slate-900">
@@ -163,8 +163,8 @@ export default async function OrdersPage() {
                 href="/products"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-slate-900 to-slate-700 px-6 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm transition-all hover:from-slate-800 hover:to-slate-600 hover:shadow-md active:scale-[0.98]"
               >
-                <HiOutlineShoppingBag className="h-4 w-4" />
-                <span>Start shopping</span>
+                <HiOutlineDevicePhoneMobile className="h-4 w-4" />
+                <span>Shop tech products</span>
               </Link>
             </div>
           ) : (

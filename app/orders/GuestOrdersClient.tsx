@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { motion, type Variants } from "framer-motion";
-import { HiOutlineShoppingBag } from "react-icons/hi2";
+import { HiOutlineCpuChip, HiOutlineDevicePhoneMobile } from "react-icons/hi2";
 import { readGuestOrders, type GuestOrder } from "@/lib/guest-storage";
 
 const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -60,7 +60,7 @@ export function GuestOrdersClient() {
     return (
       <div className="mt-4 flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-slate-200 bg-white/70 px-6 py-10 text-center shadow-sm backdrop-blur">
         <div className="flex h-14 w-14 items-center justify-center rounded-full bg-slate-900/5 text-slate-900">
-          <HiOutlineShoppingBag className="h-7 w-7" />
+          <HiOutlineCpuChip className="h-7 w-7" />
         </div>
 
         <div className="space-y-1">
@@ -77,8 +77,8 @@ export function GuestOrdersClient() {
           href="/products"
           className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-slate-900 to-slate-700 px-6 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm transition-all hover:from-slate-800 hover:to-slate-600 hover:shadow-md active:scale-[0.98]"
         >
-          <HiOutlineShoppingBag className="h-4 w-4" />
-          <span>Start shopping</span>
+          <HiOutlineDevicePhoneMobile className="h-4 w-4" />
+          <span>Shop tech products</span>
         </Link>
 
         <p className="mt-2 text-[11px] text-slate-500">
