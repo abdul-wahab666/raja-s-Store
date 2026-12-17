@@ -13,9 +13,6 @@ const EMAIL_LINK = `mailto:${EMAIL}`;
 const FACEBOOK_LINK = storeConfig.facebook;
 const INSTAGRAM_LINK = storeConfig.instagram;
 
-// (Optional) Your portfolio
-const PORTFOLIO_URL = "https://www.salmandeveloper.xyz/";
-
 export function Footer() {
   return (
     <footer className="mt-8 w-full border-t border-slate-200/70 bg-white/60 backdrop-blur">
@@ -140,18 +137,6 @@ export function Footer() {
       <div className="border-t border-slate-200/70 bg-white/50">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-4 text-xs text-slate-500 text-center sm:flex-row sm:px-6 sm:text-left lg:px-8">
           <p>© {new Date().getFullYear()} Trendoraa.pk. All rights reserved.</p>
-          <p className="text-center">
-            Built by{" "}
-            <a
-              href={PORTFOLIO_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="font-semibold text-slate-700 hover:text-slate-900 hover:underline underline-offset-4 transition-colors"
-            >
-              Salman Developer
-            </a>
-            .
-          </p>
         </div>
       </div>
     </footer>

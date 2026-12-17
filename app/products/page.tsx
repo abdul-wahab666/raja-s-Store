@@ -68,7 +68,7 @@
 //             </span>
 //             <div>
 //               <h1 className="text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">
-//                 All bags
+//                 All Products
 //               </h1>
 //               <p className="text-xs text-slate-600 sm:text-sm">
 //                 Explore Trendoraa.pk — premium everyday styles, trusted delivery,
@@ -92,7 +92,7 @@
 //           {/* ✅ hide tag keywords + category filters on products page */}
 //           <ProductsGrid
 //             products={plainProducts}
-//             title="All Bags"
+//             title="All Products"
 //             showCategories={false}
 //           />
 //         </div>
@@ -172,10 +172,10 @@ export default async function ProductsPage() {
             </span>
             <div>
               <h1 className="text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">
-                All bags
+                All Products
               </h1>
               <p className="text-xs text-slate-600 sm:text-sm">
-                Explore Trendoraa.pk — premium everyday styles, trusted delivery,
+                Explore pkTrendoraa — Quality tech essentials, trusted delivery,
                 and easy checkout.
               </p>
             </div>
@@ -187,7 +187,7 @@ export default async function ProductsPage() {
               <span className="font-semibold text-emerald-700">
                 {plainProducts.length}
               </span>{" "}
-              bags
+              Product
             </p>
           )}
         </div>
