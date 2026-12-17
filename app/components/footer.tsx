@@ -26,10 +26,10 @@ export function Footer() {
           {/* Brand */}
           <div className="space-y-3">
             <p className="text-lg font-extrabold tracking-tight text-slate-900">
-              Trendoraa.pk
+              pkTrendoraa
             </p>
             <p className="max-w-sm text-sm leading-relaxed text-slate-600">
-              Premium essentials with simple shopping — trusted orders, clear communication,
+              Quality tech essentials — trusted orders, clear communication,
               and fast support across Pakistan.
             </p>
 
@@ -136,7 +136,7 @@ export function Footer() {
       {/* Bottom bar */}
       <div className="border-t border-slate-200/70 bg-white/50">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-4 text-xs text-slate-500 text-center sm:flex-row sm:px-6 sm:text-left lg:px-8">
-          <p>© {new Date().getFullYear()} Trendoraa.pk. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} pkTrendoraa. All rights reserved.</p>
         </div>
       </div>
     </footer>

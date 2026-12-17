@@ -9,13 +9,13 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: {
-    default: "Trendoraa.pk | Mobile & PC Accessories",
+    default: "pkTrendoraa | Mobile & PC Accessories",
     template: "%s • Trendoraa.pk",
   },
-  description: "Shop mobile and PC accessories at Trendoraa.pk.",
+  description: "Shop mobile and PC accessories at pkTrendoraa.",
   applicationName: "Trendoraa.pk",
   keywords: [
-    "Trendoraa.pk",
+    "Trendoraa",
     "Mobile accessories",
     "PC accessories",
     "Pakistan",
@@ -28,8 +28,8 @@ export const metadata: Metadata = {
     apple: "/trendora-mark.png",
   },
   openGraph: {
-    title: "Trendoraa.pk | Mobile & PC Accessories",
-    description: "Shop mobile and PC accessories at Trendoraa.pk.",
+    title: "pkTrendoraa | Mobile & PC Accessories",
+    description: "Shop mobile and PC accessories at pkTrendoraa.",
     type: "website",
     siteName: "Trendoraa.pk",
     images: [
@@ -43,8 +43,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Trendoraa.pk | Mobile & PC Accessories",
-    description: "Shop mobile and PC accessories at Trendoraa.pk.",
+    title: "pkTrendoraa | Mobile & PC Accessories",
+    description: "Shop mobile and PC accessories at pkTrendoraa.",
     images: ["/og.png"], // optional
   },
 };
